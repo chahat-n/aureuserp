@@ -56,7 +56,7 @@ class ManageAttributes extends ManageRelatedRecords
                     })
                     ->searchable()
                     ->preload()
-                    ->disabledOn('edit')
+                    ->visible(fn (string $operation) => $operation === 'create')
                     ->createOptionForm(fn (Schema $schema): Schema => AttributeResource::form($schema))
                     ->afterStateUpdated(function ($state, Set $set) {
                         $set('options', []);
